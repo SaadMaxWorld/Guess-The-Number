@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <title>Guess The Number</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+      margin: 0;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: none;
+    }
+    input {
+      width: 250px;
+      max-width: 80%;
+    }
+    button {
+      background-color: #6200ee;
+      color: white;
+      cursor: pointer;
+      width: 100px;
+    }
+    button:hover {
+      background-color: #3700b3;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      min-height: 24px;
+    }
+  </style>
+</head>
+<body>
+ <h1 style="text-align:center; font-size: 3em; color: #00ffff; text-shadow: 0 0 10px #0ff, 0 0 20px #0ff;">Guess The Number</h1> <h2>Hello! This is a guessing game by SaadMaxWorld in which you have to guess a number by hints too low or high!!</h2>
+  <p>There are 3 cheat codes that are used to reveal the answer! Good Luck Finding Them All!!!</p>
+
+  <input type="text" id="guessInput" placeholder="Enter your guess or cheat code" autofocus>
+  <br>
+  <button id="submitBtn">Submit</button>
+  <p id="result"></p>
+
+  <script>const answer = Math.floor(Math.random() * 1000000);
+
+    document.getElementById("submitBtn").addEventListener("click", () => {
+      const guess = document.getElementById("guessInput").value.trim();
+      const result = document.getElementById("result");
+
+      if (guess === "11/11/2009" || guess === "+11and+7" || guess === "ISeeYouFromGranny") {
+        result.textContent = "Cheat activated! The answer is: " + answer;
+        return;
+      }
+
+      const guessNum = Number(guess);
+      if (isNaN(guessNum)) {
+        result.textContent = "Please enter a valid number or a cheat code.";
+        return;
+      }
+
+      if (guessNum === answer) {
+        result.textContent = "Congratulations! You guessed the number correctly!";
+      } else if (guessNum > answer) {
+        result.textContent = "Too high! Try again.";
+      } else {
+        result.textContent = "Too low! Try again.";
+      }
+    });
+  </script>
+</body>
+</html>
